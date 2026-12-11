@@ -1,0 +1,12 @@
+[user]
+	name = pacifi
+	email = pacifi.bnr@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	excludesfile = ~/.config/git/ignore
+[pull]
+	rebase = false
+[color]
+	ui = auto
