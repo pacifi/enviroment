@@ -73,12 +73,13 @@ else { Write-Host "  sin cambios: $psmuxConf" }
 if ($hadVersions -and -not $DisableVersions) { $EnableVersions = $true }
 
 # Versiones en la barra de psmux: opcional y desactivado por defecto.
-# seg.ps1 no ejecuta nada de la carpeta del proyecto (ver windows/README.md).
+# seg.ps1 (node, java) y py-hook.ps1 (python) no ejecutan nada del proyecto (ver windows/README.md).
 $homeFwd   = $TargetHome -replace '\\', '/'
 $srcLine   = "source-file $homeFwd/.psmux-versions.conf"
 if ($EnableVersions) {
     Write-Log 'Activando versiones de node, java y python en la barra de psmux'
-    Copy-Config "$here\psmux\seg.ps1" "$TargetHome\.config\psmux\seg.ps1"
+    Copy-Config "$here\psmux\seg.ps1"     "$TargetHome\.config\psmux\seg.ps1"
+    Copy-Config "$here\psmux\py-hook.ps1" "$TargetHome\.config\psmux\py-hook.ps1"
     $tpl = (Get-Content "$here\psmux\psmux-versions.conf" -Raw -Encoding utf8).Replace('__HOME__', $homeFwd)
     [IO.File]::WriteAllText("$TargetHome\.psmux-versions.conf", $tpl, (New-Object Text.UTF8Encoding($false)))
     $cur = Get-Content $psmuxConf -Raw -Encoding utf8
@@ -91,7 +92,7 @@ elseif ($DisableVersions) {
     Write-Log 'Desactivando versiones en la barra de psmux'
     $lines = Get-Content $psmuxConf -Encoding utf8 | Where-Object { $_ -ne $srcLine -and $_ -notmatch 'install\.ps1 -EnableVersions' }
     Set-Content $psmuxConf $lines -Encoding utf8
-    Remove-Item "$TargetHome\.psmux-versions.conf", "$TargetHome\.config\psmux\seg.ps1" -Force -ErrorAction SilentlyContinue
+    Remove-Item "$TargetHome\.psmux-versions.conf", "$TargetHome\.config\psmux\seg.ps1", "$TargetHome\.config\psmux\py-hook.ps1" -Force -ErrorAction SilentlyContinue
     Write-Host '  listo: recarga psmux con prefix + r'
 }
 

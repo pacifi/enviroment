@@ -25,3 +25,7 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r' -PSReadlineChordSetLocation 'Alt+c'
     }
 }
+
+# --- Version de Python activa en la barra de psmux (opcional: install.ps1 -EnableVersions) ---
+$pyHook = Join-Path $HOME '.config\psmux\py-hook.ps1'
+if (Test-Path $pyHook) { . $pyHook }
