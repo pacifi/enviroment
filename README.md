@@ -51,6 +51,10 @@ claude/output-styles/redaccion-limpia.md -> ~/.claude/output-styles/redaccion-li
 convención de Claude Code para overrides por máquina. `install.sh` lo crea
 solo si no existe todavía, activando ahí el output style `redaccion-limpia`.
 
+## Windows
+
+La configuración equivalente para Windows (PowerShell 7, Starship, psmux y Claude Code) está en [`windows/`](windows/README.md).
+
 ## Notas
 
 - `sdkman` queda instalado pero sin ningún JDK: corre `sdk install java` con

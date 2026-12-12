@@ -1,0 +1,17 @@
+{
+  "_comment": "Fragmentos para fusionar a mano en settings.json de Windows Terminal. No reemplaces el archivo completo.",
+
+  "profiles.defaults": {
+    "font": { "face": "JetBrainsMono Nerd Font", "size": 11 }
+  },
+
+  "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+
+  "profiles.list[PowerShell 7]": {
+    "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "name": "PowerShell",
+    "source": "Windows.Terminal.PowershellCore",
+    "commandline": "\"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoLogo -NoExit -Command psmux",
+    "hidden": false
+  }
+}
